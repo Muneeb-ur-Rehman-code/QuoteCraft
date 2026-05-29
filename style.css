@@ -1,0 +1,797 @@
+/* ═══════════════════════════════════════════════
+   QUOTECRAFT — STYLE.CSS
+   Aesthetic: Editorial / Premium Stationery
+   Target: Design Freelancers
+═══════════════════════════════════════════════ */
+
+/* ── RESET ──────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── CSS VARIABLES ──────────────────────────── */
+:root {
+  --bg:           #F5F1EB;
+  --form-bg:      #EDE9E2;
+  --white:        #FEFCF9;
+  --ink:          #1A1714;
+  --ink-mid:      #4A453F;
+  --ink-muted:    #8C8680;
+  --accent:       #C4622D;
+  --accent-light: rgba(196,98,45,0.08);
+  --accent-mid:   rgba(196,98,45,0.15);
+  --border:       #D9D4CC;
+  --border-light: #E8E4DC;
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body:    'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius-sm: 4px;
+  --radius:    8px;
+  --shadow-paper: 0 8px 40px rgba(0,0,0,0.11), 0 2px 8px rgba(0,0,0,0.06);
+  --ease: 0.2s ease;
+}
+
+/* ── APP SHELL ──────────────────────────────── */
+.app-shell {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ══════════════════════════════════════════════
+   FORM PANEL (LEFT)
+══════════════════════════════════════════════ */
+.form-panel {
+  width: 42%;
+  min-width: 360px;
+  max-width: 500px;
+  background: var(--form-bg);
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+  overflow: hidden;
+}
+
+/* ── Brand Header ───────────────────────────── */
+.form-header {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  flex-shrink: 0;
+  letter-spacing: -0.02em;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.brand-tagline {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  letter-spacing: 0.03em;
+}
+
+/* ── Form Body ──────────────────────────────── */
+.form-body {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 48px;
+  scroll-behavior: smooth;
+}
+
+.form-body::-webkit-scrollbar { width: 4px; }
+.form-body::-webkit-scrollbar-track { background: transparent; }
+.form-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* ── Sections ───────────────────────────────── */
+.form-section {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin-bottom: 14px;
+}
+
+.section-num {
+  font-family: var(--font-display);
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.section-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-mid);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ── Fields ─────────────────────────────────── */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.field-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+
+.field-row:last-child,
+.field:last-child { margin-bottom: 0; }
+
+label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 7px 10px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--ink);
+  outline: none;
+  transition: border-color var(--ease), box-shadow var(--ease);
+  width: 100%;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--ink-muted);
+  opacity: 0.65;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 68px;
+  line-height: 1.55;
+}
+
+select {
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%238C8680' d='M5 6L0 0h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 26px;
+}
+
+/* ── Logo Upload ────────────────────────────── */
+.logo-upload-area {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 14px;
+  cursor: pointer;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.logo-placeholder {
+  width: 100%;
+  height: 100%;
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  transition: var(--ease);
+  background: var(--white);
+  user-select: none;
+}
+
+.logo-placeholder:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+
+.upload-icon {
+  font-size: 16px;
+  color: var(--ink-muted);
+}
+
+.logo-placeholder span {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+#logoPreviewThumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: white;
+}
+
+.remove-logo {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 18px;
+  height: 18px;
+  background: var(--ink);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transition: background var(--ease);
+  padding-bottom: 1px;
+}
+
+.remove-logo:hover { background: #c0392b; }
+
+/* ── Services Table ─────────────────────────── */
+.services-table-header {
+  display: grid;
+  grid-template-columns: 1fr 46px 75px 75px 26px;
+  gap: 6px;
+  margin-bottom: 5px;
+  padding: 0 2px;
+}
+
+.services-table-header span {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.service-row {
+  display: grid;
+  grid-template-columns: 1fr 46px 75px 75px 26px;
+  gap: 6px;
+  margin-bottom: 5px;
+  align-items: center;
+}
+
+.service-row input {
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
+.amount-display {
+  background: var(--accent-light);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+  font-size: 12px;
+  color: var(--ink-mid);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.del-service {
+  width: 24px;
+  height: 24px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--ink-muted);
+  cursor: pointer;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--ease);
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.del-service:hover {
+  background: #fff0f0;
+  border-color: #e74c3c;
+  color: #e74c3c;
+}
+
+.add-service-btn {
+  margin-top: 8px;
+  width: 100%;
+  background: transparent;
+  border: 1px dashed var(--accent);
+  border-radius: var(--radius-sm);
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 16px;
+  cursor: pointer;
+  letter-spacing: 0.03em;
+  transition: var(--ease);
+}
+
+.add-service-btn:hover {
+  background: var(--accent-light);
+}
+
+/* ── Theme Picker ───────────────────────────── */
+.theme-picker {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.theme-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform var(--ease), border-color var(--ease);
+  outline: none;
+}
+
+.theme-btn:hover { transform: scale(1.18); }
+.theme-btn.active {
+  border-color: var(--ink);
+  transform: scale(1.12);
+  box-shadow: 0 0 0 2px var(--form-bg);
+}
+
+/* ══════════════════════════════════════════════
+   PREVIEW PANEL (RIGHT)
+══════════════════════════════════════════════ */
+.preview-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.preview-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 28px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.preview-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.download-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 9px 20px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: background var(--ease), transform var(--ease);
+}
+
+.download-btn:hover {
+  background: #A84E22;
+  transform: translateY(-1px);
+}
+.download-btn:active { transform: translateY(0); }
+.download-btn:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+
+.btn-icon { font-size: 14px; }
+
+.preview-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 28px 24px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.preview-scroll::-webkit-scrollbar { width: 5px; }
+.preview-scroll::-webkit-scrollbar-track { background: transparent; }
+.preview-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ══════════════════════════════════════════════
+   PDF PAPER
+══════════════════════════════════════════════ */
+.preview-paper {
+  background: var(--white);
+  width: 100%;
+  max-width: 600px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-paper);
+  padding: 44px 48px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── PDF Header ─────────────────────────────── */
+.pdf-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 18px;
+  gap: 16px;
+}
+
+.pdf-brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  flex: 1;
+}
+
+.pdf-logo {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.pdf-brand-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.pdf-freelancer-name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.pdf-freelancer-title {
+  font-size: 11.5px;
+  color: var(--accent);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.pdf-freelancer-contact {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  margin-top: 1px;
+}
+
+/* Quote meta (right side) */
+.pdf-quote-meta {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.pdf-quote-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  letter-spacing: 0.18em;
+  margin-bottom: 1px;
+}
+
+.pdf-quote-number {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.1;
+  margin-bottom: 7px;
+}
+
+.pdf-meta-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+
+.pdf-meta-row span:first-child {
+  font-weight: 600;
+  color: var(--ink-mid);
+}
+
+/* ── Accent Line ────────────────────────────── */
+.pdf-accent-line {
+  height: 2.5px;
+  background: var(--accent);
+  border-radius: 2px;
+  margin-bottom: 20px;
+}
+
+/* ── Client ─────────────────────────────────── */
+.pdf-client {
+  margin-bottom: 22px;
+}
+
+.pdf-section-label {
+  font-size: 8.5px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.pdf-client-name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.pdf-client-sub {
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+/* ── Services Table ─────────────────────────── */
+.pdf-services {
+  margin-bottom: 14px;
+}
+
+.pdf-services-header {
+  display: grid;
+  grid-template-columns: 1fr 50px 80px 80px;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1.5px solid var(--ink);
+  margin-bottom: 2px;
+}
+
+.pdf-services-header span {
+  font-size: 9.5px;
+  font-weight: 800;
+  color: var(--ink-mid);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ps-qty, .ps-rate, .ps-amount { text-align: right; }
+
+.pdf-service-row {
+  display: grid;
+  grid-template-columns: 1fr 50px 80px 80px;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border-light);
+  align-items: center;
+}
+
+.pdf-service-row:last-child { border-bottom: none; }
+
+.pdf-sr-desc {
+  font-size: 12px;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.pdf-sr-qty,
+.pdf-sr-rate {
+  font-size: 12px;
+  color: var(--ink-muted);
+  text-align: right;
+}
+
+.pdf-sr-amount {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: right;
+}
+
+/* ── Totals ──────────────────────────────────── */
+.pdf-totals {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+.pdf-totals-inner {
+  width: 210px;
+}
+
+.pdf-total-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  font-size: 11.5px;
+  color: var(--ink-mid);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.pdf-total-row:last-child { border-bottom: none; }
+
+.pdf-grand-total {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 4px;
+  padding-top: 9px !important;
+  border-top: 2px solid var(--ink) !important;
+  border-bottom: none !important;
+}
+
+/* ── Notes ───────────────────────────────────── */
+.pdf-notes {
+  margin-bottom: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.pdf-notes-text {
+  font-size: 11px;
+  color: var(--ink-muted);
+  line-height: 1.75;
+  white-space: pre-wrap;
+}
+
+/* ── PDF Footer ──────────────────────────────── */
+.pdf-footer {
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  justify-content: space-between;
+  font-size: 9.5px;
+  color: var(--ink-muted);
+  letter-spacing: 0.02em;
+}
+
+/* ══════════════════════════════════════════════
+   TOAST
+══════════════════════════════════════════════ */
+.toast {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  background: var(--ink);
+  color: #fff;
+  padding: 11px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 0.28s ease;
+  pointer-events: none;
+  z-index: 999;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ══════════════════════════════════════════════
+   RESPONSIVE — MOBILE
+══════════════════════════════════════════════ */
+@media (max-width: 860px) {
+  body { overflow: auto; }
+
+  .app-shell {
+    flex-direction: column;
+    height: auto;
+    overflow: visible;
+  }
+
+  .form-panel {
+    width: 100%;
+    max-width: 100%;
+    overflow: visible;
+    height: auto;
+  }
+
+  .preview-panel {
+    min-height: 500px;
+  }
+
+  .preview-scroll {
+    padding: 20px 16px;
+  }
+
+  .preview-paper {
+    padding: 28px 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .services-table-header,
+  .service-row {
+    grid-template-columns: 1fr 38px 62px 62px 24px;
+    gap: 4px;
+  }
+
+  .pdf-services-header,
+  .pdf-service-row {
+    grid-template-columns: 1fr 36px 64px 64px;
+    gap: 6px;
+  }
+
+  .pdf-totals-inner { width: 180px; }
+}

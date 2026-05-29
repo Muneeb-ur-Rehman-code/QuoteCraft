@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuoteCraft — Freelance Quote Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ── LEFT: FORM PANEL ─────────────────── -->
+  <aside class="form-panel">
+
+    <div class="form-header">
+      <div class="brand">
+        <div class="brand-mark">Q</div>
+        <div class="brand-text">
+          <span class="brand-name">QuoteCraft</span>
+          <span class="brand-tagline">for design freelancers</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-body">
+
+      <!-- 01: Your Details -->
+      <div class="form-section">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <span class="section-title">Your Details</span>
+        </div>
+
+        <div class="logo-upload-area" id="logoUploadArea">
+          <input type="file" id="logoInput" accept="image/*" hidden>
+          <div class="logo-placeholder" id="logoPlaceholder">
+            <div class="upload-icon">↑</div>
+            <span>Logo</span>
+          </div>
+          <img id="logoPreviewThumb" src="" alt="logo" hidden>
+          <button class="remove-logo" id="removeLogo" hidden>×</button>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>Name / Brand</label>
+            <input type="text" id="freelancerName" placeholder="e.g. Aria Studio">
+          </div>
+          <div class="field">
+            <label>Title / Role</label>
+            <input type="text" id="freelancerTitle" placeholder="e.g. Brand Designer">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Email</label>
+            <input type="email" id="freelancerEmail" placeholder="hello@yoursite.com">
+          </div>
+          <div class="field">
+            <label>Phone</label>
+            <input type="tel" id="freelancerPhone" placeholder="+1 555 000 0000">
+          </div>
+        </div>
+        <div class="field">
+          <label>Website (optional)</label>
+          <input type="text" id="freelancerWebsite" placeholder="www.yoursite.com">
+        </div>
+      </div>
+
+      <!-- 02: Client Details -->
+      <div class="form-section">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <span class="section-title">Client Details</span>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Client Name</label>
+            <input type="text" id="clientName" placeholder="e.g. Marcus Chen">
+          </div>
+          <div class="field">
+            <label>Company</label>
+            <input type="text" id="clientCompany" placeholder="e.g. Bright Labs">
+          </div>
+        </div>
+        <div class="field">
+          <label>Client Email</label>
+          <input type="email" id="clientEmail" placeholder="client@company.com">
+        </div>
+      </div>
+
+      <!-- 03: Quote Info -->
+      <div class="form-section">
+        <div class="section-header">
+          <span class="section-num">03</span>
+          <span class="section-title">Quote Info</span>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Quote Number</label>
+            <input type="text" id="quoteNumber" placeholder="QT-001">
+          </div>
+          <div class="field">
+            <label>Currency</label>
+            <select id="currency">
+              <option value="$">USD ($)</option>
+              <option value="€">EUR (€)</option>
+              <option value="£">GBP (£)</option>
+              <option value="₹">INR (₹)</option>
+              <option value="PKR ">PKR</option>
+              <option value="AED ">AED</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Issue Date</label>
+            <input type="date" id="quoteDate">
+          </div>
+          <div class="field">
+            <label>Valid Until</label>
+            <input type="date" id="quoteExpiry">
+          </div>
+        </div>
+      </div>
+
+      <!-- 04: Services -->
+      <div class="form-section">
+        <div class="section-header">
+          <span class="section-num">04</span>
+          <span class="section-title">Services</span>
+        </div>
+        <div class="services-table-header">
+          <span class="col-desc">Description</span>
+          <span class="col-qty">Qty</span>
+          <span class="col-rate">Rate</span>
+          <span class="col-amount">Total</span>
+          <span class="col-del"></span>
+        </div>
+        <div id="servicesList"></div>
+        <button class="add-service-btn" id="addServiceBtn">+ Add Service</button>
+      </div>
+
+      <!-- 05: Totals & Notes -->
+      <div class="form-section">
+        <div class="section-header">
+          <span class="section-num">05</span>
+          <span class="section-title">Totals & Notes</span>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Tax (%)</label>
+            <input type="number" id="taxRate" placeholder="0" min="0" max="100" value="0">
+          </div>
+          <div class="field">
+            <label>Discount (%)</label>
+            <input type="number" id="discountRate" placeholder="0" min="0" max="100" value="0">
+          </div>
+        </div>
+        <div class="field">
+          <label>Notes / Terms</label>
+          <textarea id="notes" rows="3" placeholder="e.g. 50% deposit required to begin. Balance due on delivery."></textarea>
+        </div>
+      </div>
+
+      <!-- 06: Accent Color -->
+      <div class="form-section">
+        <div class="section-header">
+          <span class="section-num">06</span>
+          <span class="section-title">Accent Color</span>
+        </div>
+        <div class="theme-picker">
+          <button class="theme-btn active" data-color="#C4622D" title="Terracotta" style="background:#C4622D"></button>
+          <button class="theme-btn" data-color="#2D6A4F" title="Forest" style="background:#2D6A4F"></button>
+          <button class="theme-btn" data-color="#1B3A5C" title="Navy" style="background:#1B3A5C"></button>
+          <button class="theme-btn" data-color="#7B5EA7" title="Plum" style="background:#7B5EA7"></button>
+          <button class="theme-btn" data-color="#B5451B" title="Crimson" style="background:#B5451B"></button>
+        </div>
+      </div>
+
+    </div><!-- /form-body -->
+  </aside>
+
+  <!-- ── RIGHT: PREVIEW PANEL ──────────────── -->
+  <main class="preview-panel">
+
+    <div class="preview-toolbar">
+      <span class="preview-label">Live Preview</span>
+      <button class="download-btn" id="downloadBtn">
+        <span class="btn-icon">↓</span>
+        Download PDF
+      </button>
+    </div>
+
+    <div class="preview-scroll">
+      <div class="preview-paper" id="previewPaper">
+
+        <!-- PDF Header -->
+        <div class="pdf-header">
+          <div class="pdf-brand">
+            <img id="pdfLogo" src="" alt="" class="pdf-logo" hidden>
+            <div class="pdf-brand-info">
+              <div class="pdf-freelancer-name" id="pdfFreelancerName">Your Name</div>
+              <div class="pdf-freelancer-title" id="pdfFreelancerTitle">Your Title</div>
+              <div class="pdf-freelancer-contact" id="pdfFreelancerContact">email@example.com</div>
+            </div>
+          </div>
+          <div class="pdf-quote-meta">
+            <div class="pdf-quote-label">QUOTE</div>
+            <div class="pdf-quote-number" id="pdfQuoteNumber">QT-001</div>
+            <div class="pdf-meta-row"><span>Issued</span><span id="pdfDate">—</span></div>
+            <div class="pdf-meta-row"><span>Valid Until</span><span id="pdfExpiry">—</span></div>
+          </div>
+        </div>
+
+        <!-- Accent line -->
+        <div class="pdf-accent-line"></div>
+
+        <!-- Client -->
+        <div class="pdf-client">
+          <div class="pdf-section-label">PREPARED FOR</div>
+          <div class="pdf-client-name" id="pdfClientName">Client Name</div>
+          <div class="pdf-client-sub" id="pdfClientSub">Company · email</div>
+        </div>
+
+        <!-- Services Table -->
+        <div class="pdf-services">
+          <div class="pdf-services-header">
+            <span class="ps-desc">Description</span>
+            <span class="ps-qty">Qty</span>
+            <span class="ps-rate">Rate</span>
+            <span class="ps-amount">Amount</span>
+          </div>
+          <div id="pdfServiceRows"></div>
+        </div>
+
+        <!-- Totals -->
+        <div class="pdf-totals">
+          <div class="pdf-totals-inner">
+            <div class="pdf-total-row">
+              <span>Subtotal</span><span id="pdfSubtotal">$0.00</span>
+            </div>
+            <div class="pdf-total-row" id="pdfDiscountRow" style="display:none">
+              <span id="pdfDiscountLabel">Discount</span>
+              <span id="pdfDiscount">—</span>
+            </div>
+            <div class="pdf-total-row" id="pdfTaxRow" style="display:none">
+              <span id="pdfTaxLabel">Tax</span>
+              <span id="pdfTax">—</span>
+            </div>
+            <div class="pdf-total-row pdf-grand-total">
+              <span>Total</span><span id="pdfTotal">$0.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notes -->
+        <div class="pdf-notes" id="pdfNotesSection" style="display:none">
+          <div class="pdf-section-label">NOTES &amp; TERMS</div>
+          <div class="pdf-notes-text" id="pdfNotes"></div>
+        </div>
+
+        <!-- Footer -->
+        <div class="pdf-footer">
+          <span id="pdfWebsite"></span>
+          <span>Generated with QuoteCraft</span>
+        </div>
+
+      </div><!-- /preview-paper -->
+    </div><!-- /preview-scroll -->
+  </main>
+
+</div><!-- /app-shell -->
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+<script src="pdf.js"></script>
+</body>
+</html>
